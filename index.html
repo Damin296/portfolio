@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damin296 — Мои проекты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.2em;
+        }
+
+        /* Проекты */
+        .projects {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .project-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .project-desc {
+            color: #a0a0a0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .project-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Контакты */
+        .contacts {
+            padding: 60px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 40px;
+            border-radius: 20px;
+        }
+
+        .contacts-title {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            font-size: 1.3em;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="avatar">👨‍💻</div>
+            <h1>Damin296</h1>
+            <p class="subtitle">Создаю игры и полезные инструменты</p>
+        </header>
+
+        <!-- Проекты -->
+        <section class="projects">
+            <h2 class="section-title">🚀 Мои проекты</h2>
+            
+            <div class="projects-grid">
+                <!-- Математика -->
+                <div class="project-card">
+                    <div class="project-icon">🧮</div>
+                    <h3 class="project-title">Математический тренажёр</h3>
+                    <p class="project-desc">Тренируйте счёт в уме! Сложение, вычитание, умножение и деление с тремя уровнями сложности.</p>
+                    <div class="project-tags">
+                        <span class="tag">Образование</span>
+                        <span class="tag">Игра</span>
+                    </div>
+                    <a href="https://damin296.github.io/math-game-" class="project-link">Играть →</a>
+                </div>
+
+                <!-- Тетрис -->
+                <div class="project-card">
+                    <div class="project-icon">🎮</div>
+                    <h3 class="project-title">Тетрис</h3>
+                    <p class="project-desc">Классическая игра с неоновым дизайном. Собирайте линии и набирайте очки!</p>
+                    <div class="project-tags">
+                        <span class="tag">Аркада</span>
+                        <span class="tag">Классика</span>
+                    </div>
+                    <a href="https://damin296.github.io/tetris-game" class="project-link">Играть →</a>
+                </div>
+
+                <!-- Конвертер -->
+                <div class="project-card">
+                    <div class="project-icon">💱</div>
+                    <h3 class="project-title">Конвертер валют</h3>
+                    <p class="project-desc">Быстрый перевод между 10 валютами. Удобный интерфейс и актуальные курсы.</p>
+                    <div class="project-tags">
+                        <span class="tag">Инструмент</span>
+                        <span class="tag">Финансы</span>
+                    </div>
+                    <a href="https://damin296.github.io/convertor/" class="project-link">Открыть →</a>
+                </div>
+
+                <!-- Космический шутер -->
+                <div class="project-card">
+                    <div class="project-icon">🚀</div>
+                    <h3 class="project-title">Космический шутер</h3>
+                    <p class="project-desc">Уничтожай врагов, набирай очки и попади в топ-10! С рейтингом и никами.</p>
+                    <div class="project-tags">
+                        <span class="tag">Шутер</span>
+                        <span class="tag">Аркада</span>
+                        <span class="tag">Рейтинг</span>
+                    </div>
+                    <a href="https://damin296.github.io/space-shooter" class="project-link">Играть →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="contacts">
+            <h2 class="contacts-title">📞 Связаться со мной</h2>
+            <div class="contact-links">
+                <a href="tel:+77077250342" class="contact-btn">
+                    <span class="contact-icon">📱</span>
+                    <span>Позвонить</span>
+                </a>
+                <a href="mailto:draken2025tm@gmail.com" class="contact-btn">
+                    <span class="contact-icon">✉️</span>
+                    <span>Написать</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>© 2025 Damin296. Сделано с ❤️ на GitHub Pages</p>
+        </footer>
+    </div>
+</body>
+</html>
